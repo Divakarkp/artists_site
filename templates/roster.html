@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Artist Roster - Jive Festive{% endblock %}
+
+{% block content %}
+<div class="roster-container">
+    <h1 class="roster-title">ARTIST ROSTER</h1>
+
+    <div class="roster-grid">
+        {% for artist in artists %}
+        <div class="artist-card-roster">
+            <div class="artist-image-roster">
+                <img src="{{ url_for('static', filename='images/' + artist.image) }}" alt="{{ artist.name }}">
+            </div>
+            <div class="artist-info-roster">
+                <h3>{{ artist.name }}</h3>
+                <p class="artist-genre">{{ artist.genre }}</p>
+                <p class="artist-country">{{ artist.country }}</p>
+                <a href="{{ url_for('artist_detail', artist_name=artist.name.lower().replace(' ', '-')) }}" class="view-profile">View Profile</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

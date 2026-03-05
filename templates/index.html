@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Jive Festive - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>JIVE FESTIVE</h1>
+    <p>EMPOWERING THE ARTISTS OF TODAY AND TOMORROW</p>
+</div>
+
+<div class="artist-grid">
+    {% for artist in artists %}
+    <a href="{{ url_for('artist_detail', artist_name=artist.name.lower().replace(' ', '-')) }}" class="artist-card-link">
+        <div class="artist-card">
+            <img src="{{ url_for('static', filename='images/' + artist.image) }}" alt="{{ artist.name }}">
+            <div class="artist-info">
+                <h3>{{ artist.name }}</h3>
+                <p>{{ artist.genre }} • {{ artist.country }}</p>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<div class="roster-link-section">
+    <h2>VIEW FULL ROSTER</h2>
+    <a href="{{ url_for('roster') }}">SEE ALL ARTISTS</a>
+</div>
+{% endblock %}
